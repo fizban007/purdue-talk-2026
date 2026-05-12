@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content=
                     "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-        <title>Pulsars</title>
+        <title>Neutron Star X-ray</title>
         <link rel="stylesheet" href="./reveal.js/dist/reset.css">
         <link rel="stylesheet" href="./reveal.js/dist/reveal.css">
         <!-- <link rel="stylesheet" href="dist/theme/black.css" id="theme"> -->
@@ -19,8 +19,8 @@
                 cyuran@wustl.edu
             </div>
             <div class="footer-right" id="footer2" style="display: none; line-height: 1.3;">
-                Missouri S & T<br>
-                November 20, 2025
+                Purdue Workshop<br>
+                May 12, 2026
             </div>
             <div class="slides">
 
@@ -32,51 +32,519 @@
                     <img src="figures/washu-mcss.svg" style="position: absolute; left: 50px; bottom: 0px; height: 10%;">
                 </section>
 
-                <!-- <section data-background-image="figures/research.png" class="full"> -->
+                <section data-background-image="figures/title-page2.png" class="full">
+                    <!-- <section class="full"> -->
+                    <img src="figures/nasa-nsf.png" style="position: absolute; right: 0px; bottom: 0px; height: 17%;">
+                    <img src="figures/washu-mcss.svg" style="position: absolute; left: 50px; bottom: 0px; height: 10%;">
+                </section>
+
                 <section>
-                    <div class="content-page">
-                        <h2>My Research</h2>
-                        <div style="position: absolute; left: 10%; top: 15%; width: 35%;">
-                            <img data-src="figures/research-pulsar.jpg" width="100%">
-                            Pulsars
-                        </div>
-                        <div class="fragment"
-                             style="position: absolute;
-                                    left: 10%;
-                                    top: 15%;
-                                    width: 35%;
-                                    height: 41%;
-                                    border: 5px solid white;"></div>
-                        <div style="position: absolute; left: 50%; top: 15%; width: 40%;">
-                            <img data-src="figures/research-black-hole.jpg" width="90%">
-                            <br>
-                            Black Hole Accretion
-                        </div>
-                        <div style="position: absolute; left: 10%; top: 55%; width: 35%;">
-                            <img data-src="figures/research-magnetar.jpeg" width="100%">
-                            <br>
-                            Magnetars
-                        </div>
-                        <div style="position: absolute; left: 55%; top: 55%; width: 30%;">
-                            <img data-src="figures/research-frb.jpg" width="100%">
-                            <br>
-                            Fast Radio Bursts
+                    <div class="content-page chapter">
+                        <div class="content">
+                            <h2>Chapter 1 <br> Pulsar X-ray Emission</h2>
+                            <div class="spacer lg"></div>
+                            <blockquote class="epigraph">
+                                It gives us strangely little aid,<br>
+                                But does tell something in the end.
+                                <span class="attribution">&mdash; Robert Frost, <cite>Choose Something Like a Star</cite></span>
+                            </blockquote>
                         </div>
                     </div>
                 </section>
 
                 <section>
                     <div class="content-page">
-                        <h2>What are Pulsars?</h2>
+                        <h2>Pulsar X-ray Emission</h2>
                         <div class="content">
-                            <p>"On 28 November 1967, it came again, a string of pulses one-and-a
-                                third seconds apart." - Jocelyn Bell Burnell</p>
-                            <br>
-                            <img data-src="figures/hwsh-pulsar.jpeg"
-                                 style="display: inline-block; width: 80%;">
+                            <p>For most X-ray pulsars, the emission comes from the heated surface:</p>
+                            <figure>
+                            <video controls="" style="width: 80%;">
+                                <source src="./movies/Lensing.1080.mp4" type="video/mp4">
+                            </video><br>
+                            <figcaption>NASA Goddard Space Flight Center Conceptual Image Lab</figcaption>
+                            </figure>
                         </div>
                     </div>
                 </section>
+
+                <section>
+                    <div class="content-page">
+                        <h2>X-ray Hotspots</h2>
+                        <div class="content">
+                            <div class="stack">
+                                <p>In 2019, the Amsterdam group analyzed the NICER X-ray
+                                    data of PSR J0030+0451 to reveal its surface hotspot
+                                    pattern:</p>
+                                    <img src="figures/nicer-hot-spots.png"
+                                         style="width: 45%;">
+                                    <figcaption>Riley et al. 2019</figcaption>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="content-page">
+                        <h2>X-ray Hotspots and Magnetospheric Current</h2>
+                        <div class="content">
+                            <div class="stack">
+                                <p>Gralla et al. 2017 developed the method to
+                                compute the magnetospheric current $\mathbf{j}$
+                                as a function of the Euler potentials $\alpha$
+                                and $\beta$ ($\mathbf{B} = \nabla\alpha \times \nabla\beta$) and use it to find the surface
+                                heating pattern.</p>
+                                <img data-src="figures/gralla17.png" style="width: 70%;">
+                                <figcaption>Gralla et al.</em> 2017</figcaption>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="content-page">
+                        <h2>X-ray Hotspots and Magnetospheric Current</h2>
+                        <div class="content">
+                            <div class="col-3-1">
+                                <div class="stack">
+                                    <ul style="--li-gap: 0.0em;">
+                                        <li>Generalized the Gralla et al. (2017) formalism to <em>shifted dipoles</em></li>
+                                        <li>Predicts the surface temperature map from the magnetospheric current</li>
+                                        <li>Efficient implementation to allow for parameter inference</li>
+                                        <li>Applied to NICER pulse-profile data of PSR J0030+0451 and J0437-4715</li>
+                                    </ul>
+                                    <figure>
+                                        <img data-src="figures/huang2025.png" style="width: 95%;">
+                                        <figcaption>Huang &amp; <em>Chen</em> 2025</figcaption>
+                                    </figure>
+                                    <br>
+                                    <!-- <p class="fragment">For PSR J0030+0451, the best-fit dipole offset is
+                                         $\delta_x \approx 0.66\,\mathrm{km}$,
+                                         $\delta_y \approx -0.29\,\mathrm{km}$, and
+                                         $\delta_z \approx -0.16\,\mathrm{km}$</p> -->
+                                </div>
+                                <div class="stack">
+                                <figure>
+                                    <img data-src="figures/people-chun.webp">
+                                    <figcaption>Chun Huang</figcaption>
+                                </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="content-page">
+                        <h2>X-ray Pulse Profile Modeling</h2>
+                        <div class="content">
+                            <p>What is needed for future inference? X-ray pulse profile calculation can become the bottleneck.</p>
+                            <br>
+                            <div class="col-3-1">
+                                <div>
+                                <div class="fragment" data-fragment-index="1">
+                                    <p>GPU accelerated pulse-profile modeling <span style="color: #bbb; font-style: italic">(Zhou & Huang 2026)</span></p>
+                                    <img data-src="figures/x-ray-ppm-speedup.png" style="width: 90%;">
+                                    <p>Order of $10^3$-$10^4$x speed up while
+                                        achieving comparable or higher hotspot
+                                        resolution than current state of the art.</p>
+                                </div>
+                                </div>
+                                <figure class="fragment" data-fragment-index="1">
+                                    <img data-src="figures/people-chun.webp">
+                                    <figcaption>Chun Huang</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- <section data-background-iframe="https://www.pulsarmagnetosphere.com/gpu_ppm" -->
+                <section data-background-iframe="http://localhost:9999"
+                         data-background-interactive>
+                    <div class="content-page">
+                        <h2>X-ray Pulse Profile Visualizer</h2>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="content-page">
+                        <h2>Surface Heating Model</h2>
+                        <div class="content">
+                            <div class="col-2-1">
+                                <div>
+                                    <p>Another important ingredient is a surface heating
+                                        model that translates the magnetospheric current
+                                        into the surface temperature map.</p>
+                                    <div class="spacer lg"></div>
+                                    <p class="fragment">Previous works typically assumed
+                                        a simplistic $T^4\propto |j|$, which is not
+                                        necessarily correct for polar cap heating.</p>
+                                </div>
+                                <div>
+                                    <img data-src="figures/polar-cap-discharge.png">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="content-page">
+                        <h2>Surface Heating Model</h2>
+                        <div class="content">
+                            <div class="col-3-1">
+                                <div>
+                                    <p>We performed 1D1V Vlasov simulations of
+                                    the polar cap pair cascade, and constructed
+                                    a simple analytic model for polar cap
+                                    heating as a function of $\eta =
+                                    j_0/c\rho_\mathrm{GJ}$.</p>
+                                    <figure>
+                                        <img data-src="figures/Heatingrate.png" style="width: 80%;">
+                                        <figcaption>Ye & Chen 2025</figcaption>
+                                    </figure>
+                                </div>
+                                <figure>
+                                    <img data-src="figures/people-dingyi.webp">
+                                    <figcaption>Dingyi Ye</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="content-page">
+                        <h2>Pulsar X-ray Emission</h2>
+                        <div class="content">
+                            <p>Towards physics-based pulse profile modeling:</p>
+                            <div class="cols" style="--ratio: 35% min-content 15% min-content 1fr; --col-gap: 0.2em; align-items: center;">
+                                <figure>
+                                    <img data-src="figures/x-ray-ppm-data.png" width="100%">
+                                    <figcaption>credit: Choudhury et al. 2024</figcaption>
+                                </figure>
+                                <div style="font-size: 1em; color: #ddb31a; align-self: center;">→</div>
+                                <figure>
+                                    <img data-src="figures/hotspot.png">
+                                </figure>
+                                <div style="font-size: 1em; color: #ddb31a; align-self: center;">→</div>
+                                <div class="r-stack">
+                                    <figure class="fragment fade-out" data-fragment-index="0">
+                                        <img data-src="figures/m-r-plot.png">
+                                        <figcaption>credit: Kini et al. 2026</figcaption>
+                                    </figure>
+                                    <figure class="fragment current-visible" data-fragment-index="0">
+                                        <img data-src="figures/pulsar-3d.png">
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section>
+                    <div class="content-page chapter">
+                        <div class="content">
+                            <h2>Interlude <br> Crab X-ray Polarization</h2>
+                            <div class="spacer lg"></div>
+                            <blockquote class="epigraph">
+                                The real voyage of discovery consists not in seeking new landscapes, but in having new eyes.
+                                <span class="attribution">&mdash; Marcel Proust, <cite>La Prisonni&egrave;re</cite></span>
+                            </blockquote>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="content-page">
+                        <h2>Crab X-ray Polarization</h2>
+                        <div class="content">
+                            <p>Crab's X-ray pulse profile closely resemble its
+                            optical and gamma-ray counterparts, but there seems
+                            to be a small phase lag between optical and X-ray
+                            polarization signatures in one of the pulses.</p>
+                            <div class="cols" style="--ratio: 45fr 55fr;">
+                                <figure>
+                                    <img data-src="figures/ixpe-wong.png">
+                                    <figcaption>Wong et al. 2024</figcaption>
+                                </figure>
+                                <figure>
+                                    <img data-src="figures/ixpe-gonzalez.png">
+                                    <figcaption>González-Caniulef, D., et al. 2025</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="content-page">
+                        <h2>Crab X-ray Polarization</h2>
+                        <div class="content">
+                            <div class="col-3-1">
+                                <div>
+                                    <p>We analyzed 3D force-free simulations and
+                                    prescribe optical and X-ray emission from
+                                    slightly different locales on the current
+                                    sheet</p>
+                                    <div class="cols" style="--ratio: 35fr 65fr;">
+                                        <img data-src="figures/ffe-emission-locale.png">
+                                        <img data-src="figures/ffe-emission-results.png">
+                                    </div>
+                                    <p class="fragment">Preliminary results do
+                                    show that a small phase lag between optical
+                                        and X-ray polarization can indeed be produced by slightly different emission
+                                        locales.</p>
+                                </div>
+                                <figure>
+                                    <img data-src="figures/people-minju.webp">
+                                    <figcaption>Minju Sim</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section>
+                    <div class="content-page chapter">
+                        <div class="content">
+                            <h2>Chapter 2 <br> Magnetar X-ray Emission</h2>
+                            <div class="spacer lg"></div>
+                            <blockquote class="epigraph">
+                                &hellip;and the fire that breaks from thee then, a billion<br>
+                                Times told lovelier, more dangerous, O my chevalier!<br>
+                                <span class="attribution">&mdash; Gerard Manley Hopkins, <cite>The Windhover</cite></span>
+                            </blockquote>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="content-page">
+                        <h2>Magnetar X-ray Emission</h2>
+                        <div class="content">
+                            <div class="two-col">
+                                <div>
+                                    <!-- <ul style="text-align: justify;"> -->
+                                    <ul style="--li-gap: 0.8em;">
+                                        <li>Magnetars are bright X-ray sources
+                                        with luminosity exceeding their
+                                        spin-down power, suggesting that the
+                                        emission is powered by magnetic 
+                                            dissipation.</li>
+                                        <li>X-ray spectra of persistent
+                                        magnetars are often well-described by a
+                                            thermal black-body plus two power laws.</li>
+                                        <li>The hard X-ray power law is rising and extends to ${\sim}100\,\mathrm{keV}$.</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <figure>
+                                        <div>X-ray spectrum of magnetar 1E 2259+586</div>
+                                        <img data-src="figures/hard-x-ray.png" width="80%">
+                                        <figcaption>Vogel et al. 2014</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="content-page">
+                        <h2>Magnetar X-ray Emission</h2>
+                        <div class="content">
+                            <p>We systematically revisit the coronal outflow model
+                                for magnetar X-ray emssion, where the hard X-ray
+                                emission is produced by resonant Compton
+                                upscattering (RCS) of surface X-ray photons by
+                                relativistic electrons in the magnetosphere.</p>
+                            <div class="cols" style="--ratio: 40fr 60fr;">
+                                <figure>
+                                    <img data-src="figures/corona-outflow.png">
+                                    <figcaption>Beloborodov 2013</figcaption>
+                                </figure>
+                                <div>
+                                    <ul style="--li-gap: 0.8em;">
+                                        <li>A twisted magnetic flux bundle
+                                        carries current $\mathbf{j} \propto
+                                            \nabla\times \mathbf{B}$.</li>
+                                        <li>This current induces an electric
+                                        field $E_\parallel$, accelerating
+                                        particles and igniting $e^\pm$ pair
+                                            production to support the current.</li>
+                                        <li>Plasma in the flux bundle undergo
+                                        RCS, which both decelerate the
+                                        electrons/positrons, and produce hard X-ray emission.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="content-page">
+                        <h2>Double Layer</h2>
+                        <div class="content">
+                            <div class="col-3-1">
+                                <div>
+                                    <p>Following Beloborodov & Thompson
+                                        (2007), we set up a numerical
+                                        experiment of a gravity-controlled
+                                        double layer in 1D <emph>dipole
+                                        coordinates</emph></p>
+                                    <figure>
+                                        <img data-src="figures/dipole-double-layer.png" width="80%">
+                                    </figure>
+                                    <p>$E_\parallel \propto r^{-3}$. All voltage
+                                    is concentrated near the stellar surface.</p>
+                                </div>
+                                <figure>
+                                    <img data-src="figures/people-nick.webp">
+                                    <figcaption>Nicholas Rackers</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="content-page">
+                        <h2>Plasma Flow</h2>
+                        <div class="content">
+                            <div class="col-3-1">
+                                <div>
+                                    <p>Assuming particle acceleration is finished
+                                        near the surface, we computed electron
+                                        cooling along the magnetic field:</p>
+                                    <figure>
+                                        <img data-src="figures/gamma_vs_theta_v2.png" width="70%">
+                                        <figcaption>Hu, Rackers, Chen 2026, arXiv: 2605.07255</figcaption>
+                                    </figure>
+                                </div>
+                                <figure>
+                                    <img data-src="figures/people-kun.webp">
+                                    <figcaption>Kun Hu</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="content-page">
+                        <h2>Magnetospheric Optical Depth</h2>
+                        <div class="content">
+                            <p>Given the Lorentz factor evolution along
+                                field lines, we can use continuity to
+                                compute plasma density, and the resulting
+                                optical depth for radial X-ray photons.</p>
+                            <div class="two-col">
+                                <figure>
+                                    <img data-src="figures/resonant_location_perp.png">
+                                </figure>
+                                <figure>
+                                    <img data-src="figures/resonant_location_parallel.png">
+                                </figure>
+                            </div>
+                            <p>To normalize the electron density, we require
+                            that the hard X-ray emission is enough to reproduce
+                            NuSTAR observations.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="content-page">
+                        <h2>Magnetospheric Optical Depth</h2>
+                        <div class="content">
+                            <p>We propose two twist scenarios that avoids the
+                            optical depth issue for $\perp$ mode X-ray photons from the surface</p>
+                            <img data-src="figures/geometry_plot_v2.png" width="40%">
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="content-page">
+                        <h2>Case Study: 4U 0142+61</h2>
+                        <div class="content">
+                            <div class="two-col">
+                                <ul>
+                                    <li>We use IXPE polarization data with RVM
+                                        to constrain the dipole inclination and observer angle.</li>
+                                    <li>Then we computed the phase-averaged and
+                                    phase-resolved X-ray spectra for both polar
+                                        and equatorial twist configurations.</li>
+                                    <li class="fragment" data-fragment-index="1">The
+                                        equatorial twist scenario can generally reproduce the
+                                        observed phase-averaged hard X-ray spectra.</li>
+                                    <li class="fragment" data-fragment-index="2">However,
+                                    we could not get the polar twist scenario to
+                                    fit the hard X-ray observations.</li>
+                                </ul>
+                                <div>
+                                    <figure>
+                                        <div class="r-stack">
+                                            <div class="fragment fade-out" data-fragment-index="1">
+                                                <img data-src="figures/4u-rvm.png">
+                                                <figcaption>Taverna et al. 2022</figcaption>
+                                            </div>
+                                            <img data-src="figures/phase_ave_spectrum_diff_rmax.png"
+                                                 class="fragment current-visible" data-fragment-index="1">
+                                            <img data-src="figures/phase_ave_spectrum_rm_greater_20_30_60.png"
+                                                 class="fragment current-visible" data-fragment-index="2">
+                                        </div>
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="content-page">
+                        <h2>Proper Radiative Transfer</h2>
+                        <div class="content">
+                            <div class="col-3-1">
+                                <div>
+                                    <p>To address the optical depth issue, we
+                                    developed a fully Monte Carlo ray-tracing
+                                    code to properly study the polarized
+                                    radiative transfer in an optically thick
+                                    twisted magnetar magnetosphere.</p>
+                                    <figure>
+                                        <img data-src="figures/spectrum_mu_slices7.png" width="80%" class="fragment">
+                                    </figure>
+                                </div>
+                                <figure>
+                                    <img data-src="figures/people-will.webp">
+                                    <figcaption>Will Charles</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="content-page">
+                        <h2>Magnetar X-ray Emission</h2>
+                        <div class="content">
+                            <p>Realistic X-ray radiative transfer is now
+                            possible for arbitrary magnetospheric
+                            configurations, opening the door to simultaneously
+                            fit the entire X-ray spectrum, potentially yielding
+                            the strongest constrain possible on the magnetar
+                            physical parameters!</p>
+                            <figure>
+                                <img data-src="figures/pinn4.png" width="40%" class="fragment">
+                                <figcaption>see e.g. Stefanou et al. 2025</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </section>
+
 
                 <!-- <section>
                      <div class="content-page">
@@ -91,538 +559,62 @@
                      </div>
                      </section>
                 -->
+
                 <section>
                     <div class="content-page">
-                        <h2>What are Pulsars?</h2>
+                        <h2>Thank you!</h2>
                         <div class="content">
-                            <p>Almost immediately after the discovery of pulsars, physicists
-                                postulate that they are rapidly rotating neutron stars</p>
-                            <br>
-                            <ul>
-                                <li class="fragment">Only rotating can provide
-                                an extremely stable periodic signal;</li>
-                                <br>
-                                <li class="fragment"><em>Rapid rotation</em> and <em>very
-                                    short signal duration</em> means that the object
-                                    must be extremely small, only a neutron star
-                                    can fit the bill;</li>
-                                <br>
-                                <li class="fragment">Their pulse period slowly
-                                    increase over time, which is believed to be
-                                    rotation energy taken away by dipole
-                                    radiation;</li>
-                                <br>
-                                <li class="fragment">Dipole radiation allows us
-                                    to estimate their magnetic field, which
-                                    turns out to be ${\gtrsim}10^{12}\,\mathrm{G}$!</li>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
-
-                <section>
-                    <canvas id="bgcanvas" data-sample="star_dipole"></canvas>
-                </section>
-
-                <section data-background-image="figures/st-louis.png">
-                    <div class="content-page">
-                        <h3>Pulsars have radii of 10km, but packing the mass of a Sun</h3>
-                        <!-- for reference, radius of the sun is actually 700,000km, or 35,000 times larger -->
-                        <!-- for reference, the sun rotates once every 25 days or so -->
-                    </div>
-                </section>
-
-                <section data-background-image="figures/st-louis-ns.png">
-                    <div class="content-page">
-                        <h3>Pulsars have radii of 10km, but packing the mass of a Sun</h3>
-                    </div>
-                </section>
-
-                <section data-background-image="figures/radio-telescope.jpg">
-                    <div class="content-page">
-                        <h2>How do we detect Pulsars?</h2>
-                        <div id="overlay" class="fragment fade-in-then-out">
-                            <img data-src="figures/radio-pulse-folding.png"
-                                 style="height: 60vh;"><br>
-                            Radio data folding (Deshpande & Rankin 1999)
-                        </div>
-                        <div id="overlay" class="fragment fade-in">
-                            <!-- <p>More than 2,000 pulsars have been discovered to date. Their periods
-                                 and period derivatives are measured with high precision.</p> -->
-                            <br>
-                            <img data-src="figures/pulsar-ppdot.png" style="height: 55vh;"><br>
-                            (Credit: ATNF Pulsar Catalog)
-                        </div>
-                    </div>
-                </section>
-
-                <section>
-                    <div class="content-page">
-                        <h2>Radiation from Pulsars</h2>
-                        <div class="content">
-                            <p>Pulsars emit radiation across the electromagnetic spectrum,
-                                from radio to gamma-rays:</p>
-                            <br>
-                            <div id="contentBox" style="margin:0px auto; width:100%">
-                                <!-- columns divs, float left, no margin so there is no space between column, width=1/3 -->
-                                <div id="column1" style="float:left; margin:0; width:33%;">
-                                    <img
-                                        src="figures/pulse-radio.jpg"
-                                        style="width:100%;"
-                                    />
-                                    Radio Waves
+                        <div class="col-1-3">
+                            <div>
+                                <div style="position: absolute; left: 10%; top: 15%; width: 15%;">
+                                    <img data-src="figures/people-yuan.webp" width="100%">
                                 </div>
-
-                                <div id="column2" style="float:left; margin:0;width:33%;">
-                                    <img
-                                        src="figures/pulse-xray.gif"
-                                        style="width:100%;"
-                                    />
-                                    X-rays
+                                <div style="position: absolute; left: 10%; top: 45%; width: 15%;">
+                                    <img data-src="figures/people-tony.jpg" width="100%">
                                 </div>
-
-                                <div id="column3" style="float:left; margin:0;width:33%">
-                                    <img
-                                        src="figures/pulse-gamma-ray.png"
-                                        style="width:100%;"
-                                    />
-                                    Gamma-rays
+                            </div>
+                            <div>
+                                <div style="position: absolute; left: 35%; top: 15%; width: 12%;">
+                                    <img data-src="figures/people-dominic.webp" width="100%">
+                                </div>
+                                <div style="position: absolute; left: 48%; top: 15%; width: 12%;">
+                                    <img data-src="figures/people-martin.webp" width="100%">
+                                </div>
+                                <div style="position: absolute; left: 61%; top: 15%; width: 12%;">
+                                    <img data-src="figures/people-mehrnoosh.webp" width="100%">
+                                </div>
+                                <div style="position: absolute; left: 74%; top: 15%; width: 12%;">
+                                    <img data-src="figures/people-will.webp" width="100%">
+                                </div>
+                                <div style="position: absolute; left: 35%; top: 38%; width: 12%;">
+                                    <img data-src="figures/people-dingyi.webp" width="100%">
+                                </div>
+                                <div style="position: absolute; left: 48%; top: 38%; width: 12%;">
+                                    <img data-src="figures/people-chun.webp" width="100%">
+                                </div>
+                                <div style="position: absolute; left: 61%; top: 38%; width: 12%;">
+                                    <img data-src="figures/people-nick.webp" width="100%">
+                                </div>
+                                <div style="position: absolute; left: 74%; top: 38%; width: 12%;">
+                                    <img data-src="figures/people-minju.webp" width="100%">
+                                </div>
+                                <div style="position: absolute; left: 35%; top: 61%; width: 12%;">
+                                    <img data-src="figures/people-kun.webp" width="100%">
+                                </div>
+                                <div style="position: absolute; left: 48%; top: 61%; width: 12%;">
+                                    <img data-src="figures/people-john.webp" width="100%">
+                                </div>
+                                <div style="position: absolute; left: 61%; top: 61%; width: 12%;">
+                                    <img data-src="figures/people-aaron.webp" width="100%">
+                                </div>
+                                <div style="position: absolute; left: 74%; top: 61%; width: 12%;">
+                                    <img data-src="figures/people-takuya.webp" width="100%">
+                                </div>
+                                <div style="position: absolute; left: 35%; top: 85%; width: 12%;">
+                                    and others...
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </section>
-
-                <section>
-                    <div class="content-page">
-                        <div class="content">
-                            <p><em>How
-                            do pulsars produce the radiation in various energy bands?</em></p>
-                        </div>
-                    </div>
-                </section>
-
-                <section>
-                    <div class="content-page">
-                        <h2>Pulsar Magnetosphere</h2>
-                        <div class="content">
-                            <p>Very soon after the discovery of pulsars, it was
-                            realized that they must be surrounded by a lot of plasma:</p>
-                            <img data-src="figures/goldreich.png"
-                                 style="width: 70%;">
-                            <br>
-                            (Goldreich & Julian 1969)
-                        </div>
-                    </div>
-                </section>
-
-                <section>
-                    <div class="content-page">
-                        <h2>Pulsar Magnetosphere</h2>
-                        <div class="content">
-                            <p>The magnetic field surrounding the pulsar is so
-                            strong that its energy density dominates over
-                            everything else in the magnetosphere. The plasma is effectively massless.</p>
-                            <br>
-                            <p class="fragment">
-                                This is called the <em>force-free</em> regime:
-                                \[
-                                    \rho_e \mathbf{E} + \frac{1}{c} \mathbf{J} \times \mathbf{B} = 0
-                                \]
-                            </p>
-                            <p class="fragment">
-                                From here, we can derive a set of equations that describe
-                                the structure of the pulsar magnetosphere:
-                                \[
-                                    \nabla \times \left( \mathbf{B} +  \boldsymbol{\beta} \times (\boldsymbol{\beta} \times \mathbf{B}) \right) = \lambda \mathbf{B}
-                                \]
-                            </p>
-                        </div>
-                </section>
-
-                <section>
-                    <div class="content-page">
-                        <h2>Pulsar Magnetosphere</h2>
-                        <div class="content">
-                            <p>Unfortunately, the pulsar equation is quite
-                            nonlinear. The first proper solution was obtained in
-                            1999 using a numerical relaxation method in 2D axisymmetry:</p>
-                            <img data-src="figures/contopoulos1999.png"
-                                 style="width: 45%;">
-                            <br>
-                            (Contopoulos et al. 1999)
-                        </div>
-                </section>
-
-                <section>
-                    <div class="content-page">
-                        <h2>The Force-free Magnetosphere</h2>
-                        <div class="content">
-                            <p>In 2006, Spikovsky used a time-dependent
-                            algorithm to solve for the force-free magnetosphere in full 3D:</p>
-                            <img data-src="figures/spitkovsky2006.png"
-                                 style="width: 45%;">
-                            <br>
-                            (Spitkovsky 2006)
-                        </div>
-                    </div>
-                </section>
-
-                <section>
-                    <div class="content-page">
-                        <h2>The Force-free Magnetosphere</h2>
-                        <div class="content" style="font-size: 110%;">
-                            <div class="row">
-                            <div class="column" style="width: 50%;">
-                                <br>
-                                <p>The force-free pulsar magnetosphere is characterized by
-                                    several prominent features:</p>
-                                <ul>
-                                <br>
-                                <li>Field lines that cross the light cylinder
-                                open up to infinity. Spin energy is carried away
-                                in the form of Poynting flux.</li><br>
-                                <li>There is toroidal magnetic field $B_\phi$ in
-                                the open field line zone. There is no $B_\phi$
-                                in the closed zone.</li><br>
-                                <li>A Y-shaped current sheet spontaneously
-                                forms, separating the closed and open field line
-                                zones.</li><br>
-                                </ul>
-                            </div>
-                            <div class="column" style="width: 50%;">
-                                <div class="img-container"><img src=
-                                "figures/force-free.png"></div>(Cerutti &
-                                Beloborodov 2017)
-                            </div>
-                            </div>
-                        </div>
-                    </div> 
-                </section>
-
-                <section>
-                    <div class="content-page">
-                        <h2>The Force-free Magnetosphere</h2>
-                        <div class="content">
-                            <p>However, the force-free model does not adress the
-                            central theoretical question: how do pulsars emit
-                            multi-wavelength radiation?</p>
-                        </div>
-                    </div>
-                </section>
-
-                <section>
-                    <div class="content-page">
-                        <h2>Particle-in-Cell Simulations</h2>
-                        <div class="content">
-                            <div>Particle-in-Cell Method</div>
-                            <br>
-                            <div class="row">
-                                <div class="column">
-                                    \[
-                                    \nabla\cdot \mathbf{E} = 4\pi\rho \\
-                                    \nabla\cdot \mathbf{B} = 0 \\
-                                    \nabla\times \mathbf{E} = -\frac{1}{c}\partial_t \mathbf{B} \\
-                                    \nabla\times \mathbf{B} = \frac{1}{c}\partial_t \mathbf{E} + \frac{4\pi}{c} \mathbf{j}
-                                    \]
-                                </div>
-                                <div class="column">
-                                    <div class="img-container">
-                                        <img src= "figures/pic.png">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                </section>
-
-                <section>
-                    <div class="content-page">
-                        <h2>Particle-in-Cell Simulations of Pulsars</h2>
-                        <div class="content">
-                            <div>First-principles, Particle-in-Cell (PIC) Simulation</div><br>
-                            <video controls="" style="width: 70%;"><source src="./movies/pulsar.mp4" type="video/mp4"></video><br>
-                            (<em>Chen</em> & Beloborodov 2014)
-                            <div id="overlay" class="fragment">
-                            <br>
-                            <img src="figures/pulsar.png" style="height: 80%;"><br>
-                            <!-- (<em>Chen</em> & Beloborodov 2014) -->
-                            </div>
-                            <div id="overlay" class="fragment">
-                            <br>
-                            <img src="figures/pulsar-gamma-ray.png" style="height: 80%;"><br>
-                            <!-- (<em>Chen</em> & Beloborodov 2014) -->
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section>
-                    <div class="content-page">
-                        <h2>Particle-in-Cell Simulations of Pulsars</h2>
-                        <div class="content">
-                            <div id="overlay">
-                            <br>
-                            <img src="figures/pulsar-Cerutti-2016.png" style=
-                            "height: 80%;"><br>
-                            (Cerutti et. al. 2016)
-                            </div>
-                            <div id="overlay" class="fragment">
-                            <br>
-                            <br>
-                            <img src="figures/pulsar-Phillippov-2017.png" style=
-                            "height: 70%;"><br>
-                            (Phillippov & Spitkovsky 2017)
-                            </div>
-                            <div id="overlay" class="fragment">
-                            <br>
-                            <br>
-                            <img src="figures/pulsar-hakobyan.png" style=
-                            "height: 70%;"><br>
-                            (Hakobyan et. al. 2022)
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section>
-                    <div class="content-page">
-                    <h2>Pulsar Radio Emission</h2>
-                    <div class="content">
-                        <div class="fragment">
-                            <p>Pulsars drive constant $e^\pm$ pair production at their polar caps through
-                                QED processes in ultra-strong magnetic field.</p>
-                            <div class="img-container">
-                                <!-- <img src="figures/pair-magnetic-white.png" style="width: 40%;"> -->
-                                <img src="figures/polar-cap-discharge.png" style="width: 50%;">
-                            </div>
-                        </div>
-                    </div>
-                    </div>
-                </section>
-
-                <section>
-                    <div class="content-page">
-                        <h2>Pulsar Radio Emission</h2>
-                        <div class="content">
-                            <p>The pair production process typically occur in cycles:</p>
-                            <br>
-                            <ul>
-                                <li class="fragment">Strong electric field develops near the
-                                pulsar polar cap, accelerating electrons.</li><br>
-                                <li class="fragment">Accelerated particles radiate curvature
-                                radiatiaion, which can produce $e^\pm$ pairs in
-                                the strong magnetic field.</li><br>
-                                <li class="fragment">Large numbers of $e^\pm$ pairs screen the
-                                electric field, halting further acceleration.</li><br>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
-
-                <section>
-                    <div class="content-page">
-                        <h2>Pulsar Radio Emission</h2>
-                        <div class="content">
-                            <p>We carried out fully self-consistent QED Particle-in-Cell
-                                simulations of the polar cap pair discharge process.</p>
-                            <div style="line-height: 70%;">
-                                <br>
-                            </div>
-                            <video controls="" style="width: 90%;">
-                                <source src="./movies/e-p-epar.mov"></video>
-                            <br>
-                            (Cruz, <em>Chen</em>, et al. 2021)
-                        </div>
-                    </div>
-                </section>
-
-                <section>
-                    <div class="content-page">
-                        <h2>Pulsar Radio Emission</h2>
-                        <div class="content">
-                            <p>Recently, we also developed a semi-analytic
-                            model to describe the pair discharge cycle. From
-                            this model, we were able to predict the frequency
-                            spectrum of the plasma oscillations which is
-                            comparable to the observed radio spectrum:</p>
-                            <img data-src="figures/okawa2024.png"
-                                 style="width: 60%;">
-                            <br>
-                            (Okawa & <em>Chen</em> 2024)
-                        </div>
-                    </div>
-                </section>
-
-                <section>
-                    <div class="content-page">
-                        <h2>Pulsar Radio Emission</h2>
-                        <div class="content">
-                            <p>Some of the produced pairs can back flow and heat
-                            the polar cap. In a recent paper, we used 1D plasma
-                            simulations to compute the heating rate:</p>
-                            <img data-src="figures/ye2025.png"
-                                 style="width: 60%;">
-                            <br>
-                            (Ye & <em>Chen</em> 2025)
-                        </div>
-                    </div>
-                </section>
-
-                <section>
-                    <div class="content-page">
-                        <h2>Pulsar X-ray Emission</h2>
-                        <div class="content">
-                            <p>Heated pulsar polar cap produces the observed X-ray emission:</p><br>
-                            <video controls="" style="width: 80%;">
-                                <source src="./movies/Lensing.1080.mp4" type="video/mp4">
-                            </video><br>
-                            (Credit: NASA Goddard Space Flight Center Conceptual Image Lab)
-                        </div>
-                    </div>
-                </section>
-
-                <section>
-                    <div class="content-page">
-                        <h2>Pulsar X-ray Emission</h2>
-                        <div class="content">
-                            <p>In 2019, the Amsterdam group analyzed the X-ray
-                            data of PSR J0030+0451 to reveal its surface hotspot
-                            pattern:</p>
-                            <img src="figures/nicer-hot-spots.png"
-                                 style="width: 50%;">
-                            <br>
-                            (Riley et al. 2019)
-                        </div>
-                    </div>
-                </section>
-
-                <section>
-                    <div class="content-page">
-                        <h2>Pulsar X-ray Emission</h2>
-                        <div class="content">
-                            <p>Recently, we combined the magnetospheric
-                            structure with the X-ray pulse profile modeling:</p>
-                            <img data-src="figures/huang2025.png"
-                                 style="width: 100%;">
-                            <br>
-                            (Huang & <em>Chen</em> 2025)
-                        </div>
-                    </div>
-                </section>
-
-                <section>
-                    <div class="content-page">
-                        <h2>Multiwavelength Emission</h2>
-                        <div class="content">
-                            <p>The unique hotspot structure of PSR J0030+0451
-                            inspired us to model the entire magnetosphere using
-                            force-free simulations:</p>
-                            <div class="r-stack">
-                                <img src="figures/magnetosphere-lambda.png"
-                                     class="fragment fade-in-then-out" style="width:60%"
-                                     data-fragment-index="0">
-                                <img src="figures/magnetosphere-emission.png"
-                                     class="fragment fade-in-then-out" style="width:60%"
-                                     data-fragment-index="1">
-                                <img src="figures/multi-wavelength-label.png"
-                                     class="fragment fade-in"
-                                     style="width: 35%;"
-                                     data-fragment-index="2">
-                            </div>
-                            <!-- <br> -->
-                            <div class="fragment" data-fragment-index="0">
-                                (<em>Chen</em>, Yuan & Vasilopoulos 2020)
-                            </div>
-                        </div> 
-                    </div>
-                </section>
-
-                <section data-background-iframe="https://www.pulsarmagnetosphere.com/PSRJ0030/ffe.html"
-                         data-background-interactive>
-                    <div class="content-page">
-                        <h2>Inferred Magnetic Field of PSR J0030+0451</h2>
-                    </div>
-                </section>
-
-                <section data-background-image="figures/Nustar_chandra_supernova_main_art_LARGE.jpg">
-                    <div class="content-page">
-                        <h2>Where this is Going</h2>
-                        <!-- <div class="fragment" data-fragment-index="0"
-                             style="position: absolute;
-                             left: 0px;
-                             top: 0px;
-                             width: 100%;
-                             height: 100%;
-                             fill: black;
-                             opacity: 0.5;">
-                             </div> -->
-                        <!-- <div class="fragment" -->
-                        <div
-                             style="position: absolute;
-                                    left: 0%;
-                                    top: 0%;
-                                    width: 100%;
-                                    height: 100%;
-                                    background: black;
-                                    opacity: 0.6;"></div>
-                        <div class="content">
-                            <ul>
-                                <li class="fragment" data-fragment-index="0">
-                                    Gamma-ray spectra, pulsed TeV emission</li><br>
-                                <li class="fragment">
-                                    Further improve our X-ray hotspot modeling;
-                                    constrain nuclear equation of state</li><br>
-                                <li class="fragment">
-                                    Polarization modeling for multiwavelength emission</li><br>
-                                <li class="fragment">
-                                    True multiwavelength fit to observations;
-                                    constrain mass, radius, magnetic geometry simultaneously</li><br>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
-
-                <section data-background-image="figures/Nustar_chandra_supernova_main_art_LARGE.jpg">
-                    <div class="content-page">
-                        <h2>Acknowledgement</h2>
-                        <div style="position: absolute; left: 10%; top: 15%; width: 15%;">
-                            <img data-src="figures/people-yuan.webp" width="100%">
-                        </div>
-                        <div style="position: absolute; left: 10%; top: 45%; width: 15%;">
-                            <img data-src="figures/people-tony.jpg" width="100%">
-                        </div>
-                        <div style="position: absolute; left: 35%; top: 15%; width: 15%;">
-                            <img data-src="figures/people-dominic.webp" width="100%">
-                        </div>
-                        <div style="position: absolute; left: 50%; top: 15%; width: 15%;">
-                            <img data-src="figures/people-martin.webp" width="100%">
-                        </div>
-                        <div style="position: absolute; left: 65%; top: 15%; width: 15%;">
-                            <img data-src="figures/people-mehrnoosh.webp" width="100%">
-                        </div>
-                        <div style="position: absolute; left: 80%; top: 15%; width: 15%;">
-                            <img data-src="figures/people-will.webp" width="100%">
-                        </div>
-                        <div style="position: absolute; left: 35%; top: 42%; width: 15%;">
-                            <img data-src="figures/people-dingyi.webp" width="100%">
-                        </div>
-                        <div style="position: absolute; left: 50%; top: 42%; width: 15%;">
-                            <img data-src="figures/people-chun.webp" width="100%">
-                        </div>
-                        <div style="position: absolute; left: 65%; top: 42%; width: 15%;">
-                            <img data-src="figures/people-nick.webp" width="100%">
-                        </div>
-                        <div style="position: absolute; left: 80%; top: 42%; width: 15%;">
-                            <img data-src="figures/people-minju.webp" width="100%">
-                        </div>
-                        <div style="position: absolute; left: 35%; top: 69%; width: 15%;">
-                            <img data-src="figures/people-takuya.webp" width="100%">
-                        </div>
-                        <div style="position: absolute; left: 50%; top: 69%; width: 15%;">
-                            <img data-src="figures/people-kun.webp" width="100%">
-                        </div>
-                        <div style="position: absolute; left: 65%; top: 82%; width: 15%;">
-                            and others...
                         </div>
                     </div>
                 </section>
@@ -679,7 +671,7 @@
              var foot1 = document.getElementById("footer1");
              var foot2 = document.getElementById("footer2");
 
-             if (Reveal.getIndices().h === 0) {
+             if (Reveal.getIndices().h === 0 || Reveal.getIndices().h === 1) {
                  foot1.style.display = "none";
                  foot2.style.display = "none";
              } else {

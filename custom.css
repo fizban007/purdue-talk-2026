@@ -4,16 +4,48 @@
  * Copyright (C) 2011-2012 Hakim El Hattab, http://hakim.se
  */
 @import url(https://fonts.googleapis.com/css?family=Montserrat:700);
+
+@font-face {
+  font-family: 'TeX Gyre Pagella';
+  src: url('./fonts/texgyrepagella-regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TeX Gyre Pagella';
+  src: url('./fonts/texgyrepagella-italic.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TeX Gyre Pagella';
+  src: url('./fonts/texgyrepagella-bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TeX Gyre Pagella';
+  src: url('./fonts/texgyrepagella-bolditalic.otf') format('opentype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
 /*********************************************
  * GLOBAL STYLES
  *********************************************/
 :root {
   --background-color: #222;
-  --main-font: Myriad Pro, serif;
+  --main-font: 'TeX Gyre Pagella', Myriad Pro, serif;
   --main-font-size: 40px;
   --main-color: #eee;
   --block-margin: 20px;
-  --heading-margin: 0 0 20px 0;
+  --heading-margin: 0 0 0 0;
   --heading-font: Montserrat, sans-serif;
   --heading-color: #eee;
   --heading-line-height: 1.2;
@@ -27,9 +59,9 @@
   --heading3-size: 1.55em;
   --heading4-size: 1em;
   --code-font: monospace;
-  --link-color: #e7ad52;
+  --link-color: #ddb31a;
   --link-color-hover: #f3d7ac;
-  --selection-background-color: #e7ad52;
+  --selection-background-color: #ddb31a;
   --selection-color: #fff; }
 
 .reveal-viewport {
@@ -37,19 +69,19 @@
   background-color: #222; }
 
 .reveal {
-  font-family: "Myriad Pro", serif;
+  font-family: var(--main-font);
   font-size: 28px;
   font-weight: normal;
   color: #eee; }
 
 .reveal ::selection {
   color: #fff;
-  background: #e7ad52;
+  background: #ddb31a;
   text-shadow: none; }
 
 .reveal ::-moz-selection {
   color: #fff;
-  background: #e7ad52;
+  background: #ddb31a;
   text-shadow: none; }
 
 .reveal .slides section,
@@ -66,7 +98,7 @@
 .reveal h4,
 .reveal h5,
 .reveal h6 {
-  margin: 0 0 20px 0;
+  margin: 0.2em 0 0 0;
   color: #eee;
   font-family: "Montserrat", sans-serif;
   font-weight: normal;
@@ -76,17 +108,18 @@
   text-shadow: none;
   word-wrap: break-word; }
 
+/* Modular type scale (ratio ~1.4). Smooths the previous h3→h4 cliff. */
 .reveal h1 {
-  font-size: 3.77em; }
+  font-size: 3.4em; }
 
 .reveal h2 {
-  font-size: 2.61em; }
+  font-size: 2.4em; }
 
 .reveal h3 {
-  font-size: 1.85em; }
+  font-size: 1.7em; }
 
 .reveal h4 {
-  font-size: 1em; }
+  font-size: 1.25em; }
 
 .reveal h1 {
   text-shadow: none; }
@@ -95,7 +128,7 @@
  * OTHER
  *********************************************/
 .reveal p {
-  margin: 20px 0;
+  margin: 0.5em 0;
   line-height: 1.3; }
 
 /* Remove trailing margins after titles */
@@ -157,7 +190,7 @@
   display: block;
   position: relative;
   width: 70%;
-  margin: 20px auto;
+  margin: 0.5em auto;
   padding: 5px;
   font-style: italic;
   background: rgba(255, 255, 255, 0.05);
@@ -174,7 +207,7 @@
   display: block;
   position: relative;
   width: 90%;
-  margin: 20px auto;
+  margin: 0.5em auto;
   text-align: left;
   font-size: 0.55em;
   font-family: monospace;
@@ -237,13 +270,13 @@
   vertical-align: top; }
 
 .reveal img {
-  margin: 20px 0; }
+  margin: 0.4em 0; }
 
 /*********************************************
  * LINKS
  *********************************************/
 .reveal a {
-  color: #e7ad52;
+  color: #ddb31a;
   text-decoration: none;
   transition: color .15s ease; }
 
@@ -267,21 +300,21 @@
   transition: all .15s linear; }
 
 .reveal a:hover .r-frame {
-  border-color: #e7ad52;
+  border-color: #ddb31a;
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.55); }
 
 /*********************************************
  * NAVIGATION CONTROLS
  *********************************************/
 .reveal .controls {
-  color: #e7ad52; }
+  color: #ddb31a; }
 
 /*********************************************
  * PROGRESS BAR
  *********************************************/
 .reveal .progress {
   background: rgba(0, 0, 0, 0.2);
-  color: #e7ad52; }
+  color: #ddb31a; }
 
 /*********************************************
  * PRINT BACKGROUND
@@ -300,7 +333,7 @@
   box-sizing: border-box;
   display: grid;
   grid-template-areas: "header header header header header" ". main main main ." ". content content content ." ". footer footer footer .";
-  grid-template-columns: 10vw 10vw 1fr 10vw 10vw;
+  grid-template-columns: 8vw 12vw 1fr 12vw 8vw;
   grid-template-rows: 5vh auto 1fr 5vh;
   grid-column-gap: 3vw;
   grid-row-gap: 5vh; }
@@ -311,7 +344,8 @@
   display: grid;
   grid-area: main;
   text-align: center;
-  font-family: serif;
+  font-family: 'TeX Gyre Pagella', serif;
+  letter-spacing: 0;
   color: #ddb31a; }
 
 .reveal .slides .title-page .content {
@@ -347,36 +381,111 @@
   box-sizing: border-box;
   display: grid;
   grid-template-areas: ". header header header" ". . content ." "footer footer footer footer";
-  grid-template-columns: 5vw 10vw 1fr 15vw;
-  grid-template-rows: 18vh 70vh auto;
+  grid-template-columns: 5vw 5vw 1fr 8vw;
+  grid-template-rows: 13vh 1fr auto;
   grid-column-gap: 1vw;
   grid-row-gap: 1vh;
   height: 100%;
+  min-height: 100vh; /* reveal sections are content-sized; force slide-height
+                        so 1fr / flex centering has room to work */
   width: 100%;
   padding: 0;
   margin: 0;
   padding-top: 1vmin;
-  padding-bottom: 5vh; }
+  /* padding-bottom matches the header reserve (12vh min-height on h2) so
+     the content row is vertically centered on the slide, not below it.
+     Otherwise content drifts low and dense slides crowd the bottom edge. */
+  padding-bottom: 12vh; }
+
+/* Header keeps the visual rhythm of the old fixed 18vh row without clipping
+   tall headings — set a min-height instead of a fixed height. Restricted to
+   direct children so chapter-title slides (which put h2 inside .content) are
+   unaffected. */
+.reveal .slides .content-page > h2,
+.reveal .slides .content-page > h3 {
+  min-height: 3vh; }
+
+/* Full-bleed variant: collapse header padding so figures can fill the slide. */
+.reveal .slides .content-page.tall {
+  grid-template-rows: auto 1fr auto;
+  padding-bottom: 2vh; }
+
+.reveal .slides .content-page.tall > h2,
+.reveal .slides .content-page.tall > h3 {
+  min-height: 0;
+  padding: 0.3em 1vw; }
+
+/* Chapter / section-divider variant: bypass the grid entirely and center
+   the contents of .content both horizontally and vertically. Use when the
+   slide is just a chapter title with no header/footer regions. */
+.reveal .slides .content-page.chapter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0; }
+
+.reveal .slides .content-page.chapter .content {
+  text-align: center;
+  font-size: 1.4em; }
+
+.reveal .slides .content-page.chapter h2,
+.reveal .slides .content-page.chapter h3 {
+  text-align: center;
+  font-family: 'TeX Gyre Pagella', serif;
+  letter-spacing: 0;
+  color: #ddb31a;
+  display: block;
+  min-height: 0;
+  padding: 0; }
+
+/* Epigraph: a tidy italic quote block beneath a chapter title.
+   Overrides the default .reveal blockquote box (background, padding,
+   width: 70%) since the chapter slide centers everything itself. */
+.reveal .slides .content-page.chapter blockquote.epigraph {
+  margin: 0 auto;
+  max-width: 22em;
+  width: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  font-style: italic;
+  font-size: 0.8em;
+  line-height: 1.5;
+  color: #ccc;
+  text-align: left; }
+
+.reveal .slides .content-page.chapter blockquote.epigraph .attribution {
+  display: block;
+  margin-top: 0.6em;
+  font-style: normal;
+  font-size: 0.9em;
+  color: #999;
+  font-style: normal;
+  text-align: right; }
+
+.reveal .slides .content-page.chapter blockquote.epigraph .attribution cite {
+  font-style: italic; }
 
 .reveal .slides .content-page h2,
 .reveal .slides .content-page h3 {
   display: grid;
   grid-area: header;
-  font-family: serif;
+  font-family: 'TeX Gyre Pagella', serif;
+  letter-spacing: -0.01em;
   color: #ddb31a;
   text-align: left;
   align-self: center;
   /* background: blue; */
   align-items: center;
   align-content: center;
-  padding: 1vw;
+  padding: 1vh;
   z-index: 2; }
 
 .reveal .slides .content-page .content {
   align-self: center;
   grid-area: content;
   text-align: center;
-  font-size: 1.4em; }
+  font-size: 1.2em; }
 
 .reveal .slides .content-page .content .img-container {
   overflow: hidden;
@@ -386,12 +495,24 @@
   /* position: relative; */ }
 
 .reveal .slides .content-page .content p {
-  margin: 0 0;
+  margin: 0 0 0.2em 0;
   line-height: 1.3;
   text-align: left; }
 
+.reveal .slides .content-page .content p:last-child {
+  margin-bottom: 0; }
+
+/* Inter-item spacing for lists. Override per-list with
+   <ul style="--li-gap: 0.8em;"> when you want a denser/looser slide. */
+.reveal .slides .content-page .content ul,
+.reveal .slides .content-page .content ol {
+  --li-gap: 0.2em; }
+
+.reveal .slides .content-page .content li + li {
+  margin-top: var(--li-gap); }
+
 .reveal .footer-left {
-  font-size: 0.65em;
+  font-size: 0.6em;
   letter-spacing: 0.01em;
   /* line-height: 0.9em; */
   position: absolute;
@@ -399,12 +520,12 @@
   width: 30%;
   bottom: 3%;
   left: 10%;
-  font-family: "Myriad Pro";
-  color: #11d4fd;
+  font-family: var(--main-font);
+  color: rgba(238, 238, 238, 0.5);
   z-index: 2; }
 
 .reveal .footer-right {
-  font-size: 0.65em;
+  font-size: 0.6em;
   letter-spacing: 0.01em;
   /* line-height: 0.9em; */
   position: absolute;
@@ -412,9 +533,13 @@
   width: 30%;
   bottom: 3%;
   right: 10%;
-  font-family: "Myriad Pro";
-  color: #11d4fd;
+  font-family: var(--main-font);
+  color: rgba(238, 238, 238, 0.5);
   z-index: 2; }
+
+.reveal .spacer       { height: 1em; }                                                                                                                                                                     
+.reveal .spacer.lg    { height: 2em; }                                                                                                                                                                     
+.reveal .spacer.xl    { height: 4em; } 
 
 .full {
     height:100%;
@@ -468,6 +593,157 @@
   content: "";
   display: table;
   clear: both; }
+
+/*********************************************
+ * LAYOUT UTILITIES
+ *
+ * Compose these inside .content-page > .content to build multi-region
+ * slides without inline styles. All grids align items to the center of
+ * their cell by default — override with `align-items: start` on the
+ * parent or per-cell `align-self` when needed.
+ *********************************************/
+.reveal .two-col,
+.reveal .three-col,
+.reveal .col-1-2,
+.reveal .col-2-1,
+.reveal .col-1-3,
+.reveal .col-3-1 {
+  display: grid;
+  gap: var(--col-gap, 2em);
+  align-items: center;
+  text-align: left;
+  width: 100%; }
+
+.reveal .two-col   { grid-template-columns: 1fr 1fr; }
+.reveal .three-col { grid-template-columns: 1fr 1fr 1fr; }
+.reveal .col-1-2   { grid-template-columns: 1fr 2fr; }
+.reveal .col-2-1   { grid-template-columns: 2fr 1fr; }
+.reveal .col-1-3   { grid-template-columns: 1fr 3fr; }
+.reveal .col-3-1   { grid-template-columns: 3fr 1fr; }
+
+/* Variable-ratio columns — for one-off splits the fixed ratio classes
+   above don't cover. The ratio lives at the call site:
+   <div class="cols" style="--ratio: 45fr 55fr;">…</div>.
+   align-items: start keeps captioned figures top-aligned instead of
+   centering on their median height. */
+.reveal .cols {
+  display: grid;
+  grid-template-columns: var(--ratio, 1fr 1fr);
+  gap: var(--col-gap, 2em);
+  align-items: start;
+  text-align: center;
+  width: 100%; }
+
+/* Vertical flow with consistent spacing — replaces ad-hoc <br> chains. */
+.reveal .stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, 0.05em);
+  align-items: center;
+  width: 100%; }
+
+.reveal .stack.left   { align-items: flex-start; text-align: left; }
+.reveal .stack.right  { align-items: flex-end;   text-align: right; }
+.reveal .stack.tight  { --stack-gap: 0.2em; }
+.reveal .stack.loose  { --stack-gap: 1.2em; }
+
+/* Block-level text children span the full stack width so their internal
+   text-align works as expected — align-items: center on the stack would
+   otherwise shrink them to their content width. */
+.reveal .stack > p,
+.reveal .stack > ul,
+.reveal .stack > ol {
+  align-self: stretch;
+}
+
+/* Horizontal row — like .stack but flowing left-to-right. */
+.reveal .row-flex {
+  display: flex;
+  flex-direction: row;
+  gap: var(--row-gap, 1.5em);
+  align-items: center;
+  justify-content: center;
+  width: 100%; }
+
+/* Fill-its-cell wrapper. Use around an <img>/<video> in a grid cell so
+   the media auto-scales to the cell instead of using hard-coded widths.
+   Overrides reveal's default 95% media cap. */
+.reveal .fit {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0; }
+
+.reveal .fit > img,
+.reveal .fit > video {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  margin: 0;
+  object-fit: contain; }
+
+/*********************************************
+ * FIGURE COMPONENT
+ *
+ * Bundle a figure with its caption / citation. Works with semantic
+ * <figure><figcaption>…</figcaption></figure> or class-based
+ * <div class="figure"><div class="caption">…</div></div>.
+ *********************************************/
+.reveal figure,
+.reveal .figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0.6em 0;
+  gap: 0.3em; }
+
+.reveal figure > img,
+.reveal figure > video,
+.reveal .figure > img,
+.reveal .figure > video {
+  margin: 0;
+  display: block; }
+
+.reveal figcaption,
+.reveal .caption {
+  font-size: 0.75em;
+  line-height: 1.25;
+  color: #bbb;
+  font-style: italic;
+  text-align: center;
+  letter-spacing: 0.01em; }
+
+/* Citation variant — for "(Author et al. YEAR)" tags, slightly subtler
+   and right-aligned so it reads as attribution rather than a caption. */
+.reveal .figure .cite,
+.reveal figure .cite {
+  font-size: 0.5em;
+  color: #999;
+  font-style: italic;
+  align-self: flex-end;
+  margin-right: 1em; }
+
+/* Photo grid (e.g. acknowledgements) — drops in any number of <img> or
+   <figure> children and lays them out in a responsive 6-column grid. */
+.reveal .people-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.5vh 1.5vw;
+  width: 100%;
+  align-items: center;
+  justify-items: center; }
+
+.reveal .people-grid > img,
+.reveal .people-grid > figure > img {
+  width: 100%;
+  max-width: 100%;
+  max-height: 22vh;
+  object-fit: cover;
+  margin: 0; }
 
 /*********************************************
  * VIDEOS
