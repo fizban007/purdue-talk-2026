@@ -1,0 +1,13 @@
+# GIMP source files
+*.xcf
+
+# Symlinks / shortcuts
+*.lnk
+
+# Editor scratch
+*~
+*.swp
+*.swo
+.DS_Store
+.idea/
+.vscode/
